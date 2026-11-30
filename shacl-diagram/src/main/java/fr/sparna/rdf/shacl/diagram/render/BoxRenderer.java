@@ -156,7 +156,7 @@ public static final int MIN_BOXES_FOR_AVOIDING_ARROWS_TO_EMPTY_BOXES = 8;
 				this.useLabels,
 				this,
 				this.diagram
-		);
+			);
 			
 			String propertiesDeclaration = "";
 			for (int i=0;i<box.getPropertiesBox().size();i++) {
@@ -221,7 +221,7 @@ public static final int MIN_BOXES_FOR_AVOIDING_ARROWS_TO_EMPTY_BOXES = 8;
 						}
 					}
 					
-					String GroupId = this.renderBoxLabel(box) + " : "+ "__"+notationName+"__\n";
+					String GroupId = this.renderQuotedBoxLabel(box) + " : "+ "__"+notationName+"__\n";
 					
 					String codePropertyPlantUmlGroup = propertyRenderer.renderProperty(
 							plantUmlproperty, 

@@ -475,6 +475,11 @@ public class NodeShape extends Shape  {
 		// try with skos:prefLabel
 		String result = ModelRenderingUtils.render(this.getSkosPrefLabel(lang), true);
 		
+		// try with sh:name (SHACl 1.2)
+		if(result == null) {
+			result = ModelRenderingUtils.render(this.getShName(lang), true);
+		}
+
 		// try with rdfs:label
 		if(result == null) {
 			result = ModelRenderingUtils.render(this.getRdfsLabel(lang), true);
@@ -537,6 +542,11 @@ public class NodeShape extends Shape  {
 		// try with skos:definition
 		String result = ModelRenderingUtils.render(this.getSkosDefinition(lang), true);
 		
+		// try wit sh:description (SHACL 1.2)
+		if(result == null) {
+			result = ModelRenderingUtils.render(this.getShDescription(lang), true);
+		}
+
 		// try with rdfs:comment
 		if(result == null) {
 			result = ModelRenderingUtils.render(this.getRdfsComment(lang), true);

@@ -182,28 +182,6 @@ public class PropertyShape extends Shape {
 		return resource.getRequiredProperty(SH.path).getObject().asResource();
 	}
 	
-	public Optional<Literal> getShName() {
-		return ModelReadingUtils.getOptionalLiteral(this.resource, SH.name);
-	}
-
-	/**
-	 * @return The sh:name list in the provided language, or an empty list if none is present
-	 */
-	public List<Literal> getShName(String lang) {
-		return ModelReadingUtils.readLiteralInLang(resource, SH.name, lang);
-	}
-	
-	public Optional<Literal> getShDescription() {
-		return ModelReadingUtils.getOptionalLiteral(this.resource, SH.description);
-	}
-
-	/**
-	 * @return The sh:description list in the provided language, or an empty list if none is present
-	 */
-	public List<Literal> getShDescription(String lang) {
-		return ModelReadingUtils.readLiteralInLang(resource, SH.description, lang);
-	}
-	
 	public Optional<RDFNode> getShHasValue() {
 		return ModelReadingUtils.getOptionalRdfNode(this.resource, SH.hasValue);
 	}

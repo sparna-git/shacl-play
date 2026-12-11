@@ -26,6 +26,23 @@ public class PlantUmlDiagramOutput {
 		this.diagramDescription = d.getDescription();
 		this.diagramOrder = d.getOrderDiagram();
 	}
+
+	// 
+	public PlantUmlDiagramOutput(PlantUmlDiagram d, PlantUmlRenderer renderer, boolean diagramPlantUml) {
+		super();
+		if (!diagramPlantUml) {
+			this.plantUmlString = renderer.renderDiagram(d);
+			if(d.getResource() != null) {
+				this.diagramUri = d.getResource().getURI();
+			}
+			
+		} else {
+			this.plantUmlString = renderer.renderDiagramMermaid(d);
+		}
+		this.diagramTitle = d.getTitle();
+		this.diagramDescription = d.getDescription();
+		this.diagramOrder = d.getOrderDiagram();
+	}
 	
 	public PlantUmlDiagramOutput(String plantUmlString) {
 		super();

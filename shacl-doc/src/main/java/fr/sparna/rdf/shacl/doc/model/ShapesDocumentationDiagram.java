@@ -24,6 +24,7 @@ public class ShapesDocumentationDiagram {
 		try {
 			this.pngLink = "http://www.plantuml.com/plantuml/png/"+TranscoderUtil.getDefaultTranscoder().encode(diagramGenerationOutput.getPlantUmlString());
 
+			
 			PlantUmlSvgSerializer svgGen = new PlantUmlSvgSerializer();
 			this.svg = svgGen.metadataInSVG(diagramGenerationOutput.getPlantUmlString(),titleDiagram);
 			

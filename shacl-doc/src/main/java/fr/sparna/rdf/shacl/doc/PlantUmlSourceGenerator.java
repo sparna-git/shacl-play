@@ -41,7 +41,9 @@ public class PlantUmlSourceGenerator {
 				hideProperties,
 				// use labels
 				false,
-				lang
+				lang,
+				//false = Diagram PlantUml, true = Diagram Mermaid
+				true
 		);
 		
 		return writer;

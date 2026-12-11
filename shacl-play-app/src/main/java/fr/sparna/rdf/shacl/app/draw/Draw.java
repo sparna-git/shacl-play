@@ -65,7 +65,9 @@ public class Draw implements CliCommandIfc {
 				// use labels,
 				false,
 				// language
-				null
+				null,
+				// default show diagram plantuml
+				true
 		);
 		// TODO : add parameter with OWL file
 		List<PlantUmlDiagramOutput> plantUmlStringList = writer.generateDiagrams(shapesModel, ModelFactory.createDefaultModel());

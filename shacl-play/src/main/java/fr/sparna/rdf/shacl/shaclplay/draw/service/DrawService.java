@@ -21,7 +21,8 @@ public class DrawService {
             Model shapesModel,
             String filename,
             DrawFormat drawFormat,
-            boolean hideProperties) throws IOException {
+            boolean hideProperties,
+            boolean diagramMermaid) throws IOException {
 
         PlantUmlDiagramGenerator writer = new PlantUmlDiagramGenerator(
                 // includes the subClassOf links in the generated diagram
@@ -35,7 +36,9 @@ public class DrawService {
                 // use labels
                 false,
                 // a language for label and description reading
-                "en"
+                "en",
+                // one type of diagram false = PlantUml, true = Mermaid
+                diagramMermaid
         );
 
         List<PlantUmlDiagramOutput> diagrams = writer.generateDiagrams(
@@ -44,24 +47,40 @@ public class DrawService {
                 ModelFactory.createDefaultModel()
         );
 
-        byte[] output = new DiagramSerializer().doOutputDiagram(diagrams, filename, drawFormat);
-        String extension = ".".concat(drawFormat.getExtension());
-        MediaType mediaType = MediaType.parseMediaType(drawFormat.getMimeType());
+        // Show code mermaid
+        System.out.println("Show diagram Mermaid");
+        diagrams.forEach(d -> {
+            System.out.print(d.getPlantUmlString());
+        });
 
-        
-        if(diagrams.size() == 1) {
-            // nothing special
-        } else {
-            switch(drawFormat) {
-                case PNG, SVG, TXT -> {
-                    // create a zip
-                    mediaType = MediaType.parseMediaType("application/zip");
-                    extension = ".zip";
+        if (!diagramMermaid) {
+
+            byte[] output = new DiagramSerializer().doOutputDiagram(diagrams, filename, drawFormat);
+            String extension = ".".concat(drawFormat.getExtension());
+            MediaType mediaType = MediaType.parseMediaType(drawFormat.getMimeType());
+
+            
+            if(diagrams.size() == 1) {
+                // nothing special
+            } else {
+                switch(drawFormat) {
+                    case PNG, SVG, TXT -> {
+                        // create a zip
+                        mediaType = MediaType.parseMediaType("application/zip");
+                        extension = ".zip";
+                    }
                 }
             }
-        }
 
-        return transformToResponseEntity(filename, mediaType, extension, output, ContentDisposition.inline());
+            return transformToResponseEntity(filename, mediaType, extension, output, ContentDisposition.inline());
+        } else {
+
+            byte[] output = new DiagramSerializer().doOutputDiagramMermaid(diagrams, filename, drawFormat);
+            String extension = ".html";
+            MediaType mediaType = MediaType.parseMediaType(drawFormat.getMimeType());
+
+            return transformToResponseEntity(filename, mediaType, extension, output, ContentDisposition.inline());
+        }
     }
 
     private ResponseEntity<ByteArrayResource> transformToResponseEntity(String filename, MediaType mediaType, String extension, byte[] file, ContentDisposition.Builder builder) {

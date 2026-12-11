@@ -54,7 +54,8 @@ public class RestDrawController {
     public ResponseEntity<ByteArrayResource> getDraw(
             @RequestParam(value="url", required=true) String shapesUrl,
             @RequestParam(value="format", required=false, defaultValue = "svg") String clientFormat,
-            @RequestParam(value="hideProperties", required=false) boolean hideProperties
+            @RequestParam(value="hideProperties", required=false) boolean hideProperties,
+            @RequestParam(value="diagramMermaid", required=false) boolean diagramMermaid
     ){
         try{
 
@@ -73,7 +74,8 @@ public class RestDrawController {
                     model,
                     modelPopulator.getSourceName(),
                     drawFormat,
-                    hideProperties
+                    hideProperties,
+                    diagramMermaid
             );
 
         }catch (Exception ex){
@@ -101,7 +103,8 @@ public class RestDrawController {
             )
             @RequestParam(value="inputShapeFile", required=true) List<MultipartFile> shapesFiles,
             @RequestParam(value="hideProperties", required=false) boolean hideProperties,
-            @RequestParam(value="format", required=false, defaultValue = "svg") String clientFormat
+            @RequestParam(value="format", required=false, defaultValue = "svg") String clientFormat,
+            @RequestParam(value="diagramMermaid", required=false) boolean diagramMermaid
     ){
         try{
             // read format
@@ -127,7 +130,8 @@ public class RestDrawController {
                 model,
                 modelPopulator.getSourceName(),
                 drawFormat,
-                hideProperties
+                hideProperties,
+                diagramMermaid
             );
 
         }catch (Exception ex){

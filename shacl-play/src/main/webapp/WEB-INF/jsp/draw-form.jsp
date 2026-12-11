@@ -79,6 +79,22 @@
 								</div>
 							</div>
 						</div>
+
+						<!-- Checkbox if true show diagram Mermaid else show diagram PlantUml -->
+						<div class="form-group row">
+					      	<div class="col-sm-12">
+						      	<div class="form-check">
+								  <input class="form-check-input" type="checkbox" id="diagramMermaid" name="diagramMermaid" />
+								  <label class="form-check-label" for="diagramMermaid">
+								    <fmt:message key="draw.options.diagramMermaid" />
+								  </label>
+								  <small class="form-text text-muted">
+									<fmt:message key="draw.options.diagramMermaid.help" />
+								  </small>
+								</div>
+							</div>
+						</div>
+
 						<!-- output type -->
 				      	<div class="form-group row">
 				      		<label for="format" class="col-sm-3 col-form-label">

@@ -33,6 +33,7 @@ public class PlantUmlDiagramGenerator {
 	protected boolean hidePropertiesBoxes = false;
 	protected boolean useLabels = true;
 	protected String lang;
+	protected boolean diagramPlantUML = true;
 	
 	public PlantUmlDiagramGenerator(
 			boolean includeSubclassLinks,
@@ -40,7 +41,8 @@ public class PlantUmlDiagramGenerator {
 			boolean avoidArrowsToEmptyBoxes,
 			boolean hidePropertiesBoxes,
 			boolean useLabels,
-			String lang
+			String lang,
+			boolean diagramPlantUML
 	) {
 		super();
 		this.includeSubclassLinks = includeSubclassLinks;
@@ -49,6 +51,7 @@ public class PlantUmlDiagramGenerator {
 		this.hidePropertiesBoxes = hidePropertiesBoxes;
 		this.useLabels = useLabels;
 		this.lang = lang;
+		this.diagramPlantUML = diagramPlantUML;
 	}
 
 
@@ -69,7 +72,12 @@ public class PlantUmlDiagramGenerator {
 		List<PlantUmlDiagram> diagrams = diagramsReader.readDiagrams(plantUmlBoxes, lang);
 		
 		// Generate Diagram
-		List<PlantUmlDiagramOutput> outputDiagram = this.outputDiagrams(diagrams, false);
+		List<PlantUmlDiagramOutput> outputDiagram = new ArrayList<>();
+		if (!this.diagramPlantUML) {
+			outputDiagram = this.outputDiagrams(diagrams, false);
+		} else {
+			outputDiagram = this.outputDiagramsMermaid(diagrams, false);
+		}
 		
 		return outputDiagram;
 	}
@@ -158,7 +166,7 @@ public class PlantUmlDiagramGenerator {
 		renderer.setRenderSectionDiagram(sectionDiagram);
 		renderer.setUseLabels(this.useLabels);
 				
-		List<PlantUmlDiagramOutput> codePlantUml = diagrams.stream().map(d -> new PlantUmlDiagramOutput(d, renderer)).sorted((o1,o2) -> {
+		List<PlantUmlDiagramOutput> codePlantUml = diagrams.stream().map(d -> new PlantUmlDiagramOutput(d, renderer, this.diagramPlantUML)).sorted((o1,o2) -> {
 			if(o1.getDiagramOrder() > 0) {
 				if(o2.getDiagramOrder() > 0) {
 					return ((o1.getDiagramOrder() - o2.getDiagramOrder()) > 0)?1:-1;					
@@ -177,8 +185,40 @@ public class PlantUmlDiagramGenerator {
 				
 		return codePlantUml; //sourceuml.toString();
 	}
-	
-	
+
+	private List<PlantUmlDiagramOutput> outputDiagramsMermaid(List<PlantUmlDiagram> diagrams, boolean sectionDiagram) {
+
+		// and then render each diagram
+		PlantUmlRenderer renderer = new PlantUmlRenderer(this.lang);
+		renderer.setGenerateAnchorHyperlink(this.generateAnchorHyperlink);
+		// avoid setting this flag if we know there are more than one diagram
+		// this garantees that for small diagrams all arrows are always displayed
+		renderer.setAvoidArrowsToEmptyBoxes(this.avoidArrowsToEmptyBoxes && diagrams.size() == 1);
+		renderer.setIncludeSubclassLinks(this.includeSubclassLinks);
+		renderer.setHideProperties(this.hidePropertiesBoxes);
+		renderer.setRenderSectionDiagram(sectionDiagram);
+		renderer.setUseLabels(this.useLabels);
+
+		List<PlantUmlDiagramOutput> codeMermaid = diagrams.stream().map(d -> new PlantUmlDiagramOutput(d, renderer, this.diagramPlantUML)).sorted((o1,o2) -> {
+			if(o1.getDiagramOrder() > 0) {
+				if(o2.getDiagramOrder() > 0) {
+					return ((o1.getDiagramOrder() - o2.getDiagramOrder()) > 0)?1:-1;					
+				}else {
+					return -1;
+				}
+			} else {
+				if(o2.getDiagramOrder() > 0) {
+					return 1;					
+				} else {
+					// no order, try with title or URI
+					return Optional.ofNullable(o1.getDiagramTitle()).orElse(o1.getDiagramUri()).compareTo(Optional.ofNullable(o2.getDiagramTitle()).orElse(o2.getDiagramUri()));
+				}
+			}
+		}).collect(Collectors.toList());
+
+		return codeMermaid;
+	}
+		
 	private List<Resource> readNodeShapes(Model shaclGraph, Model owlGraph) {
 		
 		// read everything typed as NodeShape
@@ -228,7 +268,6 @@ public class PlantUmlDiagramGenerator {
 		
 		return plantUmlBoxes;		
 	}
-
 
 	public static List<NodeShape> findRelatedShapes(List<NodeShape> initialNodeShapes) {
 		

@@ -89,4 +89,21 @@ public class DiagramSerializer {
         return buffer.toByteArray();
     }
 
+    public byte[] doOutputDiagramMermaid(
+            List<PlantUmlDiagramOutput> diagrams,
+            String filename,
+            DrawFormat drawFormat
+    ) throws IOException {
+
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+        PlantUmlHtmlSerializer htmlSerializer = new PlantUmlHtmlSerializer();
+        htmlSerializer.serializeMermaid(diagrams, buffer);
+        
+        System.out.println("Code HTML");
+        System.out.println(buffer.toByteArray().toString());
+
+        return buffer.toByteArray();
+    }
+
 }

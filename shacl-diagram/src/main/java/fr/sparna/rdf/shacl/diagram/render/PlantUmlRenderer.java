@@ -85,6 +85,51 @@ public class PlantUmlRenderer {
 		return sourceuml.toString();
 	}
 
+	public String renderDiagramMermaid(PlantUmlDiagram diagram) {
+		
+		this.diagram = diagram;
+		
+		StringBuffer code = new StringBuffer();
+		code.append("---\n");
+		code.append("config:\n");
+		code.append("     look: classic\n");
+		code.append("     class:\n");
+		code.append("          hideEmptyMembersBox: true"+"\n");
+		code.append("     themeVariables:\n");
+		code.append("          lineColor: \"#800000\" \n");
+		code.append("---\n");
+		code.append("classDiagram\n");
+
+		// print all boxes
+		BoxRendererMermaid boxRenderer = new BoxRendererMermaid(
+			this.includeSubclassLinks,
+			this.generateAnchorHyperlink,
+			this.renderSectionDiagram,
+			this.displayPatterns, 
+			this.useLabels,
+			this.lang,
+			diagram
+		);
+		for (PlantUmlBoxIfc plantUmlBox : diagram.getBoxes()) {
+			code.append(boxRenderer.renderNodeShape(plantUmlBox,this.avoidArrowsToEmptyBoxes));
+		}
+
+		// Reference
+		code.append("%% Links\n");
+		for (PlantUmlBoxIfc plantUmlBox : diagram.getBoxes()) {
+			code.append(boxRenderer.generateLink(plantUmlBox));
+		}
+
+		// Get color for each box
+		code.append("%% Style of color\n");
+		for (PlantUmlBoxIfc plantUmlBox : diagram.getBoxes()) {
+			code.append(boxRenderer.generateStyle(plantUmlBox));
+		}
+
+		return code.toString();
+
+	}
+
 	public boolean isGenerateAnchorHyperlink() {
 		return generateAnchorHyperlink;
 	}

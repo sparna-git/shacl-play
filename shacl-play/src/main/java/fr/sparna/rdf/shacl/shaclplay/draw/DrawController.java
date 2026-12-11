@@ -70,7 +70,9 @@ public class DrawController {
 			// output format svg / png
 			@RequestParam(value="format", required=false, defaultValue = "svg") String format,
 			// hide Properties
-			@RequestParam(value="hideProperties", required=false) boolean hideProperties
+			@RequestParam(value="hideProperties", required=false) boolean hideProperties,
+			// Type of Diagram
+			@RequestParam(value="diagramMermaid", required=false) boolean diagramMermaid
 	) {
 		try {
             LOGGER.debug("draw(shapeSourceString='{}')", shapesSourceString);
@@ -111,7 +113,8 @@ public class DrawController {
 					model,
 					modelPopulator.getSourceName(),
 					fmt,
-					hideProperties
+					hideProperties,
+					diagramMermaid
 			);
 
 		} catch (Exception e) {

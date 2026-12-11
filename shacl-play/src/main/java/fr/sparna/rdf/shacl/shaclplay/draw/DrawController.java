@@ -109,12 +109,14 @@ public class DrawController {
 
             LOGGER.debug("Done Loading Shapes. Model contains {} triples", model.size());
 
+			boolean displayLabel = labelDiagram ? false : true;
+
 			return this.drawService.doOutputDiagram(
 					model,
 					modelPopulator.getSourceName(),
 					fmt,
 					hideProperties,
-					labelDiagram
+					displayLabel
 			);
 
 		} catch (Exception e) {

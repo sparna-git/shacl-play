@@ -70,12 +70,14 @@ public class RestDrawController {
 
             LOGGER.debug("Done Loading Shapes. Model contains {} triples", model.size());
 
+            boolean displayLabel = labelDiagram ? false : true;
+
             return this.drawService.doOutputDiagram(
                     model,
                     modelPopulator.getSourceName(),
                     drawFormat,
                     hideProperties,
-                    labelDiagram
+                    displayLabel
             );
 
         }catch (Exception ex){
@@ -126,12 +128,14 @@ public class RestDrawController {
 
             LOGGER.debug("Done Loading Shapes. Model contains {} triples", model.size());
 
+            boolean displayLabel = labelDiagram ? false : true;
+
             return this.drawService.doOutputDiagram(
                 model,
                 modelPopulator.getSourceName(),
                 drawFormat,
                 hideProperties,
-                labelDiagram
+                displayLabel
             );
 
         }catch (Exception ex){

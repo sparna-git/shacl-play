@@ -63,12 +63,21 @@ public class PropertyShape extends Shape {
 		if(owlModel == null && result == null) {
 			if(this.getShPath().isURIResource()) {
 				// otherwise if we have skos:prefLabel on the property, take it
-				result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(owlModel.getResource(this.getShPath().getURI()), SKOS.prefLabel, lang), true);
+				result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(this.getShPath(), SKOS.prefLabel, lang), true);
+				if(result == null) {
+					// look also in the OWL model
+					result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(owlModel.getResource(this.getShPath().getURI()), SKOS.prefLabel, lang), true);
+				}
+					
 			}
 
 			if(this.getShPath().isURIResource()) {
 				// otherwise if we have rdfs:label on the property, take it
-				result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(owlModel.getResource(this.getShPath().getURI()), RDFS.label, lang), true);
+				result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(this.getShPath(), RDFS.label, lang), true);
+				if(result == null) {
+					// look also in the OWL model
+					result = ModelRenderingUtils.render(ModelReadingUtils.readLiteralInLang(owlModel.getResource(this.getShPath().getURI()), RDFS.label, lang), true);
+				}
 			}
 		}
 		

@@ -37,6 +37,7 @@ public class ShapesDocumentationModelReader implements ShapesDocumentationReader
 	protected String imgLogo = null;
 	protected boolean filterUnusedNodeShapes = true;
 	protected String sparqlFormUrl = null;
+	protected boolean labelDiagram = false;
 	
 
 	public static ShapesDocumentationModelReader buildShapesDocumentationModelReader(
@@ -48,12 +49,14 @@ public class ShapesDocumentationModelReader implements ShapesDocumentationReader
 		boolean hideProperties,
 		boolean readSectionDiagrams,
 		boolean filterUnusedNodeShapes,
-		String sparqlFormUrl
+		String sparqlFormUrl,
+		boolean labelDiagram
 	) {
 		ShapesDocumentationModelReader reader = new ShapesDocumentationModelReader(
 			shaclGraph,
 			owlGraph,
-			lang
+			lang,
+			labelDiagram
 		);
 		reader.setReadDiagram(readDiagram);
 		reader.setImgLogo(imgLogo);
@@ -82,18 +85,21 @@ public class ShapesDocumentationModelReader implements ShapesDocumentationReader
 			false,
 			true,
 			true,
-			null
+			null,
+			false
 		);
 	}
 
 	public ShapesDocumentationModelReader(
 		Model shaclGraph,
 		Model owlGraph,
-		String lang
+		String lang,
+		boolean labelDiagram
 	) {
 		this.shaclGraph = shaclGraph;
 		this.owlGraph = owlGraph;
 		this.lang = lang;
+		this.labelDiagram = labelDiagram;
 	}
 
 	@Override
@@ -116,7 +122,7 @@ public class ShapesDocumentationModelReader implements ShapesDocumentationReader
 		// Option pour créer le diagramme		
 		if (this.readDiagram) {	
 			log.trace("Generating diagrams...");		
-			PlantUmlSourceGenerator sourceGenerator = new PlantUmlSourceGenerator(shaclGraph, owlGraph, this.hideProperties, lang);
+			PlantUmlSourceGenerator sourceGenerator = new PlantUmlSourceGenerator(shaclGraph, owlGraph, this.hideProperties, lang, labelDiagram);
 			List<PlantUmlDiagramOutput> plantUmlDiagrams = sourceGenerator.generatePlantUmlDiagram();
 			
 			// turn diagrams into output data structure
@@ -141,7 +147,7 @@ public class ShapesDocumentationModelReader implements ShapesDocumentationReader
 	
 		log.trace("Reading each section...");
 		ShapesDocumentationSectionBuilder sectionBuidler = new ShapesDocumentationSectionBuilder(
-			new PlantUmlSourceGenerator(shaclGraph, owlGraph, this.hideProperties, lang)
+			new PlantUmlSourceGenerator(shaclGraph, owlGraph, this.hideProperties, lang,labelDiagram)
 		);
 		// For each NodeShape ...
 		List<ShapesDocumentationSection> sections = new ArrayList<>();

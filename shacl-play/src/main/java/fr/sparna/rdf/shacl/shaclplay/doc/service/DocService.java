@@ -25,6 +25,7 @@ public class DocService {
             Model shapesModel,
             boolean includeDiagram,
             boolean hideProperties,
+            boolean labelDiagram,
             ShapesDocumentationWriterIfc.MODE format,
             String urlLogo,
             String fileName,
@@ -49,7 +50,8 @@ public class DocService {
                 hideProperties,
                 includeSectionDiagram,
                 filterUnusedNodeShapes,
-                sparqlFormUrl
+                sparqlFormUrl,
+                labelDiagram
         );
         ShapesDocumentation doc = reader.readShapesDocumentation();
 

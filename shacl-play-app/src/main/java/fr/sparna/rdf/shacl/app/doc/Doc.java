@@ -97,7 +97,8 @@ public class Doc implements CliCommandIfc {
 			this.a.getHidePropertiesShacl(),
 			!this.a.getNoSectionDiagrams(),
 			!this.a.getNoUnusedNodeShapeFiltering(),
-			null
+			null,
+			this.a.getLabelDiagram()
 		);
 		
 		ShapesDocumentation doc = reader.readShapesDocumentation();

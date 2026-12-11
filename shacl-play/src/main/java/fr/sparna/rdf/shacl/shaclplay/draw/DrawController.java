@@ -67,6 +67,8 @@ public class DrawController {
 			@RequestParam(value="inputShapeFile", required=false) List<MultipartFile> shapesFiles,
 			// inline Shapes if shapeSource=sourceShape-inputShapeInline
 			@RequestParam(value="inputShapeInline", required=false) String shapesText,
+			// language for labels
+			@RequestParam(value="labelDiagram", required=false) boolean labelDiagram,
 			// output format svg / png
 			@RequestParam(value="format", required=false, defaultValue = "svg") String format,
 			// hide Properties
@@ -107,11 +109,14 @@ public class DrawController {
 
             LOGGER.debug("Done Loading Shapes. Model contains {} triples", model.size());
 
+			boolean displayLabel = labelDiagram ? false : true;
+
 			return this.drawService.doOutputDiagram(
 					model,
 					modelPopulator.getSourceName(),
 					fmt,
-					hideProperties
+					hideProperties,
+					displayLabel
 			);
 
 		} catch (Exception e) {
